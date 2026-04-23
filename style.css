@@ -1,0 +1,458 @@
+/* ============================================================
+   XAUUSD Commission Calculator — style.css
+   Design: Minimal, modern, premium feel
+   Font  : System stack (no external dependency)
+   ============================================================ */
+
+
+/* ---- Reset & Base ---- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+               'Helvetica Neue', Arial, sans-serif;
+  background-color: #f4f5f7;
+  color: #1a1a2e;
+  min-height: 100vh;
+  line-height: 1.6;
+}
+
+
+/* ---- Page wrapper: centers everything & limits max width ---- */
+.page-wrapper {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 3rem;
+}
+
+
+/* ---- Header ---- */
+.header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+/* Gold circle icon */
+.header-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #f5c518 0%, #e0a800 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 15px;
+  color: #5a3e00;
+  flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(224, 168, 0, 0.35);
+}
+
+.header-title {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #1a1a2e;
+  letter-spacing: -0.02em;
+}
+
+.header-sub {
+  font-size: 0.85rem;
+  color: #6b7280;
+  margin-top: 2px;
+}
+
+
+/* ---- Main grid layout ---- */
+/* Two equal columns on desktop, stacked on mobile */
+.main-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+@media (max-width: 768px) {
+  .main-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* ---- Card (shared by both columns) ---- */
+.card {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 1.75rem;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.07),
+              0 4px 16px rgba(0,0,0,0.06);
+  border: 1px solid #e8eaed;
+}
+
+/* Card heading */
+.card-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #1a1a2e;
+  margin-bottom: 1.4rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid #f0f1f3;
+}
+
+
+/* ---- Field groups (label + input + hint + error) ---- */
+.field-group {
+  margin-bottom: 1.25rem;
+}
+
+.field-label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #6b7280;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.45rem;
+}
+
+/* Text/number input */
+.field-input {
+  width: 100%;
+  padding: 0.6rem 0.9rem;
+  font-size: 1rem;
+  color: #1a1a2e;
+  background: #f9fafb;
+  border: 1.5px solid #e0e3e8;
+  border-radius: 10px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  -moz-appearance: textfield; /* hide spinners Firefox */
+}
+
+/* Hide spinners Chrome/Safari */
+.field-input::-webkit-inner-spin-button,
+.field-input::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+}
+
+.field-input:focus {
+  border-color: #6c63ff;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(108, 99, 255, 0.12);
+}
+
+/* Error state for inputs */
+.field-input.input-error {
+  border-color: #ef4444;
+  background: #fef2f2;
+}
+
+/* Small hint text below input */
+.field-hint {
+  display: block;
+  font-size: 0.75rem;
+  color: #9ca3af;
+  margin-top: 0.3rem;
+}
+
+/* Validation error message */
+.error-msg {
+  display: none; /* shown via JS */
+  font-size: 0.75rem;
+  color: #ef4444;
+  margin-top: 0.35rem;
+  font-weight: 500;
+}
+
+
+/* ---- Broker / instrument badge ---- */
+.broker-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #374151;
+  background: #f3f4f6;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 0.45rem 0.85rem;
+}
+
+/* Green dot for OANDA */
+.broker-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #10b981;
+  flex-shrink: 0;
+}
+
+/* Gold "Au" pill for instrument */
+.gold-dot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #f5c518, #e0a800);
+  font-size: 10px;
+  font-weight: 700;
+  color: #5a3e00;
+  flex-shrink: 0;
+}
+
+
+/* ---- Buy / Sell toggle ---- */
+.toggle-group {
+  display: flex;
+  gap: 8px;
+}
+
+.toggle-btn {
+  flex: 1;
+  padding: 0.55rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  border: 1.5px solid #e0e3e8;
+  border-radius: 10px;
+  background: #f9fafb;
+  color: #6b7280;
+  transition: all 0.18s ease;
+}
+
+.toggle-btn:hover {
+  border-color: #c4b5fd;
+  color: #6c63ff;
+}
+
+/* Active state — buy = green, sell = red */
+#btnBuy.active {
+  background: #ecfdf5;
+  border-color: #10b981;
+  color: #065f46;
+  font-weight: 600;
+}
+
+#btnSell.active {
+  background: #fef2f2;
+  border-color: #ef4444;
+  color: #991b1b;
+  font-weight: 600;
+}
+
+
+/* ---- Calculate button ---- */
+.calc-btn {
+  width: 100%;
+  padding: 0.75rem;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #6c63ff 0%, #8b83ff 100%);
+  color: #fff;
+  margin-top: 0.5rem;
+  letter-spacing: 0.01em;
+  transition: opacity 0.2s, transform 0.15s, box-shadow 0.2s;
+  box-shadow: 0 4px 14px rgba(108, 99, 255, 0.35);
+}
+
+.calc-btn:hover {
+  opacity: 0.92;
+  box-shadow: 0 6px 20px rgba(108, 99, 255, 0.45);
+}
+
+.calc-btn:active {
+  transform: scale(0.98);
+}
+
+
+/* ---- Result card: Metric grid ---- */
+.metrics-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.85rem;
+  margin-bottom: 1.5rem;
+}
+
+/* Individual metric box */
+.metric-box {
+  background: #f9fafb;
+  border: 1px solid #e8eaed;
+  border-radius: 12px;
+  padding: 0.9rem 1rem;
+}
+
+/* Highlighted metric box (total cost) */
+.metric-box.highlight {
+  background: #ede9fe;
+  border-color: #c4b5fd;
+}
+
+.metric-box.highlight .metric-value {
+  color: #5b21b6;
+}
+
+.metric-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #9ca3af;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.3rem;
+}
+
+.metric-value {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #1a1a2e;
+  line-height: 1.2;
+}
+
+.metric-sub {
+  font-size: 0.7rem;
+  color: #9ca3af;
+  margin-top: 0.3rem;
+}
+
+
+/* ---- Breakdown table ---- */
+.breakdown-table {
+  border: 1px solid #f0f1f3;
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 1.25rem;
+}
+
+.breakdown-title {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #9ca3af;
+  padding: 0.65rem 1rem;
+  background: #f9fafb;
+  border-bottom: 1px solid #f0f1f3;
+}
+
+/* Each row in the breakdown table */
+.breakdown-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.6rem 1rem;
+  font-size: 0.875rem;
+  border-bottom: 1px solid #f8f9fa;
+  transition: background 0.1s;
+}
+
+.breakdown-row:last-child {
+  border-bottom: none;
+}
+
+.breakdown-row:hover {
+  background: #fafafa;
+}
+
+.breakdown-label {
+  color: #6b7280;
+}
+
+.breakdown-value {
+  font-weight: 600;
+  color: #1a1a2e;
+}
+
+/* Total row — slightly emphasized */
+.total-row {
+  background: #f3f4f6;
+  font-weight: 700;
+}
+
+.total-row .breakdown-label {
+  color: #374151;
+  font-weight: 700;
+}
+
+.total-row .breakdown-value {
+  color: #6c63ff;
+  font-size: 1rem;
+}
+
+
+/* ---- Info note (commission explanation) ---- */
+.info-note {
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  border-radius: 10px;
+  padding: 0.9rem 1rem;
+  font-size: 0.82rem;
+  color: #78350f;
+  line-height: 1.65;
+}
+
+.info-note-title {
+  font-weight: 700;
+  color: #92400e;
+  margin-bottom: 0.35rem;
+  font-size: 0.82rem;
+}
+
+.info-note strong {
+  font-weight: 700;
+  color: #92400e;
+}
+
+
+/* ---- Footer ---- */
+.footer {
+  text-align: center;
+  margin-top: 2.5rem;
+  font-size: 0.78rem;
+  color: #9ca3af;
+}
+
+
+/* ---- Flash animation on metric values ---- */
+@keyframes flashAnim {
+  0%   { color: #6c63ff; }
+  100% { color: inherit; }
+}
+
+.metric-value.flash {
+  animation: flashAnim 0.5s ease-out forwards;
+}
+
+
+/* ---- Responsive tweaks for small screens ---- */
+@media (max-width: 480px) {
+  .page-wrapper {
+    padding: 1.25rem 1rem 2rem;
+  }
+
+  .header-title {
+    font-size: 1.3rem;
+  }
+
+  .metrics-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .card {
+    padding: 1.25rem;
+  }
+}

@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>XAUUSD Commission Calculator</title>
+
+  <!-- Link to external CSS file -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===== PAGE WRAPPER ===== -->
+  <div class="page-wrapper">
+
+    <!-- ===== HEADER ===== -->
+    <header class="header">
+      <div class="header-icon">Au</div>
+      <div>
+        <h1 class="header-title">XAUUSD Calculator</h1>
+        <p class="header-sub">Commission &amp; Cost Estimator — OANDA via TradingView</p>
+      </div>
+    </header>
+
+    <!-- ===== MAIN LAYOUT: two columns on desktop ===== -->
+    <main class="main-grid">
+
+      <!-- ---- LEFT COLUMN: Inputs ---- -->
+      <section class="card input-card">
+        <h2 class="card-title">Trade Parameters</h2>
+
+        <!-- Broker info (fixed) -->
+        <div class="field-group">
+          <label class="field-label">Broker / Platform</label>
+          <div class="broker-badge">
+            <span class="broker-dot"></span>
+            OANDA via TradingView
+          </div>
+        </div>
+
+        <!-- Instrument info (fixed) -->
+        <div class="field-group">
+          <label class="field-label">Instrument</label>
+          <div class="broker-badge">
+            <span class="gold-dot">Au</span>
+            XAUUSD &nbsp;·&nbsp; 1 lot = 100 oz
+          </div>
+        </div>
+
+        <!-- Lot Size Input -->
+        <div class="field-group">
+          <label class="field-label" for="lotInput">Lot Size</label>
+          <input
+            type="number"
+            id="lotInput"
+            class="field-input"
+            value="1"
+            min="0.01"
+            step="0.01"
+            placeholder="e.g. 1.00"
+          />
+          <span class="field-hint">Minimum: 0.01 lot</span>
+          <span class="error-msg" id="lotError">Enter a valid lot size greater than 0.</span>
+        </div>
+
+        <!-- Gold Price Input -->
+        <div class="field-group">
+          <label class="field-label" for="priceInput">Gold Spot Price (USD / oz)</label>
+          <input
+            type="number"
+            id="priceInput"
+            class="field-input"
+            value="3300"
+            min="1"
+            step="1"
+            placeholder="e.g. 3300"
+          />
+          <span class="field-hint">Enter current market price</span>
+          <span class="error-msg" id="priceError">Enter a valid price greater than 0.</span>
+        </div>
+
+        <!-- Trade Direction Toggle -->
+        <div class="field-group">
+          <label class="field-label">Trade Direction</label>
+          <div class="toggle-group">
+            <button class="toggle-btn active" id="btnBuy" onclick="setDirection('buy')">Buy (Long)</button>
+            <button class="toggle-btn" id="btnSell" onclick="setDirection('sell')">Sell (Short)</button>
+          </div>
+        </div>
+
+        <!-- Calculate Button -->
+        <button class="calc-btn" id="calcBtn" onclick="calculate()">
+          Calculate
+        </button>
+      </section>
+
+      <!-- ---- RIGHT COLUMN: Results ---- -->
+      <section class="card result-card" id="resultsCard">
+        <h2 class="card-title">Cost Breakdown</h2>
+
+        <!-- Summary metric cards -->
+        <div class="metrics-grid">
+          <div class="metric-box">
+            <div class="metric-label">Notional Value</div>
+            <div class="metric-value" id="r-notional">$0.00</div>
+            <div class="metric-sub">Position size in USD</div>
+          </div>
+          <div class="metric-box highlight">
+            <div class="metric-label">Total Trade Cost</div>
+            <div class="metric-value" id="r-total-cost">$0.00</div>
+            <div class="metric-sub">Commission + spread</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-label">Round-Turn Commission</div>
+            <div class="metric-value" id="r-total-comm">$0.00</div>
+            <div class="metric-sub">Both sides combined</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-label">Cost per Ounce</div>
+            <div class="metric-value" id="r-per-oz">$0.00</div>
+            <div class="metric-sub">Spread + comm / oz</div>
+          </div>
+        </div>
+
+        <!-- Detailed breakdown table -->
+        <div class="breakdown-table">
+          <div class="breakdown-title">Detailed Breakdown</div>
+
+          <div class="breakdown-row">
+            <span class="breakdown-label">Lot size</span>
+            <span class="breakdown-value" id="r-lots">—</span>
+          </div>
+          <div class="breakdown-row">
+            <span class="breakdown-label">Total ounces</span>
+            <span class="breakdown-value" id="r-oz">—</span>
+          </div>
+          <div class="breakdown-row">
+            <span class="breakdown-label">Entry commission</span>
+            <span class="breakdown-value" id="r-comm-entry">—</span>
+          </div>
+          <div class="breakdown-row">
+            <span class="breakdown-label">Exit commission</span>
+            <span class="breakdown-value" id="r-comm-exit">—</span>
+          </div>
+          <div class="breakdown-row">
+            <span class="breakdown-label">Spread cost (est. 30 pips)</span>
+            <span class="breakdown-value" id="r-spread">—</span>
+          </div>
+          <div class="breakdown-row total-row">
+            <span class="breakdown-label">Total cost</span>
+            <span class="breakdown-value" id="r-total-row">—</span>
+          </div>
+        </div>
+
+        <!-- Info note -->
+        <div class="info-note">
+          <div class="info-note-title">How commission is calculated</div>
+          <p>
+            OANDA charges <strong>$3 per lot per side</strong> on XAUUSD — so opening
+            and closing a trade costs <strong>$6 per lot</strong> (round-turn).
+            The spread is estimated at <strong>30 pips ($0.30/oz)</strong>, a typical
+            OANDA value during the London/NY overlap session.
+            Actual spread varies by session and liquidity conditions.
+          </p>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+      Estimates only. Always verify with your broker before trading.
+    </footer>
+
+  </div><!-- end page-wrapper -->
+
+  <!-- Link to external JS file -->
+  <script src="script.js"></script>
+
+</body>
+</html>
